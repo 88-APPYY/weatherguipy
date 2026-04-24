@@ -48,7 +48,7 @@ class WeatherApp:
         content_frame.pack(fill="both", expand=True, padx=30, pady=20)
 
         input_frame = tk.Frame(content_frame, bg="#f0f0f0")
-        input_frame.pack(fill="x", pady=10)
+        input_frame.pack(fill="x", pady=(10, 5))
         
         input_frame.grid_columnconfigure(0, weight=0)
         input_frame.grid_columnconfigure(1, weight=1)
@@ -57,27 +57,12 @@ class WeatherApp:
         city_label = tk.Label(input_frame, text="请输入城市:", font=("Microsoft YaHei UI", 12), bg="#f0f0f0")
         city_label.grid(row=0, column=0, padx=(0, 10), pady=5, sticky="w")
 
-        self.city_entry = ttk.Entry(input_frame, font=("Microsoft YaHei UI", 12), width=25)
+        self.city_entry = ttk.Entry(input_frame, font=("Microsoft YaHei UI", 12))
         self.city_entry.grid(row=0, column=1, padx=5, pady=5, sticky="ew")
         self.city_entry.insert(0, "大连")
 
-        self.query_button = self.create_styled_button(input_frame, "查询天气", self.query_weather, min_width=100)
+        self.query_button = self.create_styled_button(input_frame, "查询天气", self.query_weather, min_width=90)
         self.query_button.grid(row=0, column=2, padx=(10, 0), pady=5, sticky="e")
-
-        button_frame = tk.Frame(content_frame, bg="#f0f0f0")
-        button_frame.pack(fill="x", pady=10)
-        
-        button_frame.grid_columnconfigure(0, weight=0)
-        button_frame.grid_columnconfigure(1, weight=0)
-        button_frame.grid_columnconfigure(2, weight=1)
-
-        self.share_text_button = self.create_styled_button(button_frame, "分享文本", self.share_as_text, min_width=90)
-        self.share_text_button.grid(row=0, column=0, padx=(0, 10), pady=5, sticky="w")
-        self.set_button_state(self.share_text_button, "disabled")
-
-        self.share_json_button = self.create_styled_button(button_frame, "导出JSON", self.export_as_json, min_width=90)
-        self.share_json_button.grid(row=0, column=1, padx=(0, 10), pady=5, sticky="w")
-        self.set_button_state(self.share_json_button, "disabled")
 
         result_frame = tk.Frame(content_frame, bg="white", bd=1, relief="solid")
         result_frame.pack(fill="both", expand=True, pady=10)
@@ -92,6 +77,21 @@ class WeatherApp:
         scrollbar.config(command=self.result_text.yview)
         
         self.setup_text_tags()
+
+        button_frame = tk.Frame(content_frame, bg="#f0f0f0")
+        button_frame.pack(fill="x", pady=(5, 10))
+        
+        button_frame.grid_columnconfigure(0, weight=0)
+        button_frame.grid_columnconfigure(1, weight=0)
+        button_frame.grid_columnconfigure(2, weight=1)
+
+        self.share_text_button = self.create_styled_button(button_frame, "分享文本", self.share_as_text, min_width=85)
+        self.share_text_button.grid(row=0, column=0, padx=(0, 10), pady=5, sticky="w")
+        self.set_button_state(self.share_text_button, "disabled")
+
+        self.share_json_button = self.create_styled_button(button_frame, "导出JSON", self.export_as_json, min_width=85)
+        self.share_json_button.grid(row=0, column=1, padx=(0, 10), pady=5, sticky="w")
+        self.set_button_state(self.share_json_button, "disabled")
 
         status_frame = tk.Frame(self.root, bg="#e0e0e0", height=40)
         status_frame.pack(fill="x", side="bottom")
