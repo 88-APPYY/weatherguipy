@@ -80,9 +80,12 @@ class ResultDisplayComponent:
         self.insert(f"{'=' * 20} {city} 天气信息 {'=' * 20}\n\n")
         
         realtime = weather_info.get('realtime', {})
-        self.insert(f"当前天气: {realtime.get('weather', '未知')}\n")
+        weather = realtime.get('weather', realtime.get('info', '未知'))
+        self.insert(f"当前天气: {weather}\n")
         self.insert(f"当前温度: {realtime.get('temperature', '未知')}°C\n")
-        self.insert(f"体感温度: {realtime.get('feelst', '未知')}°C\n")
+        feelst = realtime.get('feelst', '未知')
+        if feelst != '未知':
+            self.insert(f"体感温度: {feelst}°C\n")
         self.insert(f"湿度: {realtime.get('humidity', '未知')}%\n")
         self.insert(f"风力: {realtime.get('direct', '未知')} {realtime.get('power', '未知')}\n")
         self.insert(f"空气质量: {realtime.get('aqi', '未知')}\n\n")
