@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+_env_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env')
+load_dotenv(dotenv_path=_env_file)
 
 class Config:
     API_URL = 'http://apis.juhe.cn/simpleWeather/query'
